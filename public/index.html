@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FX Trader — Simulated Forex Trading</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- ============================= AUTH ============================= -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>FX Trader</h1>
+      </div>
+      <p class="auth-sub">Simulated forex trading with a $10,000 demo account.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="signup">Sign up</button>
+      </div>
+      <form id="auth-form" autocomplete="off">
+        <label>Email <input type="email" name="email" required placeholder="you@example.com" /></label>
+        <label>Password <input type="password" name="password" required minlength="6" placeholder="At least 6 characters" /></label>
+        <button type="submit" class="primary" id="auth-submit">Log in</button>
+        <p class="auth-error" id="auth-error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================= APP ============================= -->
+  <section id="app-view" class="app-view hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">FX Trader</span>
+      </div>
+      <div class="account">
+        <div class="account-cell"><span class="lbl">Balance</span><span id="acct-balance">—</span></div>
+        <div class="account-cell"><span class="lbl">Equity</span><span id="acct-equity">—</span></div>
+        <div class="account-cell"><span class="lbl">Floating P/L</span><span id="acct-floating">—</span></div>
+        <div class="account-cell"><span class="lbl">Free Margin</span><span id="acct-free">—</span></div>
+        <div class="account-cell user"><span id="acct-email">—</span><button id="logout-btn" class="link">Log out</button></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="pairs-panel">
+        <div class="panel-title">Markets</div>
+        <ul id="pairs-list" class="pairs-list"></ul>
+      </aside>
+
+      <section class="center-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-pair" id="chart-pair">EUR/USD</div>
+            <div class="chart-price" id="chart-price">—</div>
+          </div>
+          <div class="chart-spread" id="chart-spread"></div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+
+        <div class="tables">
+          <div class="table-section">
+            <div class="panel-title">Open positions</div>
+            <table class="data-table" id="open-table">
+              <thead><tr>
+                <th>Pair</th><th>Side</th><th>Units</th><th>Open</th><th>Current</th><th>P/L (USD)</th><th></th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="empty" id="open-empty">No open positions.</div>
+          </div>
+          <div class="table-section">
+            <div class="panel-title">History</div>
+            <table class="data-table" id="history-table">
+              <thead><tr>
+                <th>Pair</th><th>Side</th><th>Units</th><th>Open</th><th>Close</th><th>P/L (USD)</th><th>Closed</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="empty" id="history-empty">No closed trades yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ticket-panel">
+        <div class="panel-title">New order</div>
+        <div class="ticket">
+          <div class="ticket-pair" id="ticket-pair">EUR/USD</div>
+          <div class="ticket-quote">
+            <button class="quote sell" id="quote-sell">
+              <span class="lbl">SELL</span>
+              <span class="px" id="quote-sell-px">—</span>
+            </button>
+            <button class="quote buy" id="quote-buy">
+              <span class="lbl">BUY</span>
+              <span class="px" id="quote-buy-px">—</span>
+            </button>
+          </div>
+          <label class="units-label">Units (base currency)
+            <input type="number" id="units-input" min="1" step="1" value="10000" />
+          </label>
+          <div class="ticket-meta">
+            <div><span class="lbl">Notional</span><span id="ticket-notional">—</span></div>
+            <div><span class="lbl">Margin (100:1)</span><span id="ticket-margin">—</span></div>
+          </div>
+          <p class="ticket-msg" id="ticket-msg"></p>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
